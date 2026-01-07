@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Replication Dashboard</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+
+<link rel="stylesheet" href="/static/css/slot.css" />
+</head>
+
+<body>
+<div class="d-flex">
+
+<div class="sidebar p-3 shadow-sm">
+<ul class="nav flex-column">
+     <li class="nav-item mb-2"><a class="nav-link" href="/"><i class="fa-solid fa-cogs me-2"></i> Full Setup</a></li>
+     <li class="nav-item mb-2"><a class="nav-link" href="/publication"><i class="fa-solid fa-bullhorn me-2"></i> Publication</a></li>
+     <li class="nav-item mb-2"><a class="nav-link" href="/subscription"><i class="fa-solid fa-link me-2"></i> Subscription</a></li>
+     <li class="nav-item mb-2"><a class="nav-link" href="/slot"><i class="fa-solid fa-calendar-days me-2"></i> Slot!</a></li>
+     <li class="nav-item mb-2"><a class="nav-link" href="/query"><i class="fa-solid fa-chart-line me-2"></i> Query Analytics</a></li>
+     <li class="nav-item mb-2"><a class="nav-link" href="/serverlog"><i class="fa-solid fa-file-lines me-2"></i> Server Log</a></li>
+</ul>
+</div>
+
+
+<div class="container" style="margin-left: 240px;">
+
+<nav class="navbar navbar-expand-lg navbar-light bg- shadow-sm fixed-top">
+     <div class="container-fluid">
+     <a class="navbar-brand d-flex align-items-center" href="#">
+     <img src="/static/img/logo3.png" alt="Logo" class="rounded-logo" />
+     </a>
+     <ul class="navbar-nav ms-auto">
+     <li class="nav-item"><a class="nav-link active" href="#">Sign Out</a></li>
+     </ul>
+     </div>
+</nav>
+
+
+<div style="height: 75px;"></div>
+
+
+<div class="top-controls d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+     
+     <div class="flex-grow-1" style="min-width: 300px;">
+     <select id="serverDropdown" name="serverDropdown" style="width: 100%;">
+     <option></option>
+     </select>
+     </div>
+
+     
+     <div class="d-flex align-items-center">
+     <div class="input-group" style="width: 320px;">
+     <span class="input-group-text "><i class="fas fa-search"></i></span>
+     <input type="text" class="form-control" id="subscriptionSearch" placeholder="Search by Subscription Name..." />
+     </div>
+     <button id="refreshTableBtn" class="btn btn-sm btn-outline-light ms-2" title="Refresh Table">
+     <i class="fa-solid fa-rotate-right"></i>
+     </button>
+     </div>
+</div>
+
+
+<ul class="nav nav-tabs mb-3" id="tabMenu" role="tablist" style="max-width: 900px;">
+     <li class="nav-item" role="presentation">
+     <button class="nav-link active" id="tab1-btn" data-choice="1" type="button" role="tab" aria-selected="true">
+     pg_stat_subscription
+     </button>
+     </li>
+     <li class="nav-item" role="presentation">
+     <button class="nav-link" id="tab2-btn" data-choice="2" type="button" role="tab" aria-selected="false">
+     pg_subscription
+     </button>
+     </li>
+</ul>
+
+
+<div class="main-container">
+     <div id="subscriptionTableContainer" class="table-wrapper" style="display: none;">
+     <table id="subscriptionTable" class="table table-bordered table-striped table-dark">
+     <thead></thead>
+     <tbody></tbody>
+     </table>
+     </div>
+</div>
+
+
+<div class="slot-table-container mt-4"></div>
+</div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+
+<script src="/static/js/slot.js"></script>
+</body>
+</html>
